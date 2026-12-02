@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Фотосалон в Кушнаренково: срочное фото на документы, печать фото, кружки, календари, футболки и другие сувениры с вашими фото.">
+    <title>Фотосалон Кушнаренково | Печать фото и сувениров</title>
+    
+    <!-- Подключение шрифта Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Иконки Font Awesome для интерфейса -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           ДИЗАЙН-СИСТЕМА
+           ========================================================================== */
+        :root {
+            --bg-main: #FFFDF9;
+            --bg-card: #FFFFFF;
+            --accent-coral: #FF6B6B;
+            --accent-coral-hover: #E55A5A;
+            --accent-gold: #F59E0B;
+            --text-dark: #2D3748;
+            --text-muted: #718096;
+            --border-light: #E2E8F0;
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 24px rgba(255, 107, 107, 0.15);
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 80px 0; }
+        
+        h1, h2, h3 { font-weight: 700; line-height: 1.3; margin-bottom: 16px; }
+        h1 { font-size: clamp(2rem, 5vw, 3rem); }
+        h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); text-align: center; margin-bottom: 40px; }
+        h2 span { color: var(--accent-coral); }
+        p { color: var(--text-muted); margin-bottom: 16px; }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 28px; border-radius: var(--radius); font-weight: 600; font-size: 1rem;
+            cursor: pointer; border: none; transition: all 0.3s ease; text-decoration: none;
+        }
+        .btn-primary { background-color: var(--accent-coral); color: white; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3); }
+        .btn-primary:hover { background-color: var(--accent-coral-hover); transform: translateY(-2px); }
+        .btn-secondary { background-color: var(--accent-gold); color: white; }
+        .btn-secondary:hover { background-color: #D97706; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--accent-coral); color: var(--accent-coral); }
+        .btn-outline:hover { background: var(--accent-coral); color: white; }
+        .btn-wa { background-color: #25D366; color: white; }
+        .btn-wa:hover { background-color: #1EBE57; transform: translateY(-2px); }
+
+        /* HEADER */
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%; background: rgba(255, 253, 249, 0.95);
+            backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+        .header__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+        .logo i { color: var(--accent-coral); }
+        .header__contacts { display: flex; align-items: center; gap: 16px; }
+        .header__phone { font-weight: 600; color: var(--text-dark); text-decoration: none; font-size: 1.1rem; }
+        .header__phone:hover { color: var(--accent-coral); }
+
+        /* HERO */
+        .hero {
+            padding-top: 140px; padding-bottom: 80px; text-align: center;
+            background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.1) 0%, transparent 40%);
+        }
+        .hero__badge {
+            display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--accent-gold);
+            padding: 6px 16px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-bottom: 24px;
+        }
+        .hero__buttons { display: flex; gap: 16px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+
+        /* WHY CHOOSE US */
+        .features__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .feature-card {
+            background: var(--bg-card); padding: 32px 24px; border-radius: var(--radius);
+            text-align: center; box-shadow: var(--shadow-soft); border: 1px solid var(--border-light);
+        }
+        .feature-card__icon {
+            width: 64px; height: 64px; background: rgba(255, 107, 107, 0.1); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+        }
+        .feature-card__icon svg { width: 32px; height: 32px; fill: var(--accent-coral); }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+
+        /* CATALOG */
+        .catalog__filters {
+            display: flex; justify-content: center; gap: 12px; margin-bottom: 32px; flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 20px; border-radius: 50px; border: 1px solid var(--border-light);
+            background: var(--bg-card); color: var(--text-muted); font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; font-family: 'Montserrat', sans-serif;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-coral); color: white; border-color: var(--accent-coral);
+        }
+        .catalog__grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;
+        }
+        .card {
+            background: var(--bg-card); border-radius: var(--radius); padding: 24px;
+            box-shadow: var(--shadow-soft); transition: all 0.3s ease; border: 1px solid transparent;
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: rgba(255, 107, 107, 0.2); }
+        .card__icon {
+            width: 56px; height: 56px; background: rgba(245, 158, 11, 0.1); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+        }
+        .card__icon svg { width: 28px; height: 28px; fill: var(--accent-gold); }
+        .card__title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+        .card__desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; flex-grow: 1; }
+        .card__price { font-size: 1.4rem; font-weight: 700; color: var(--accent-coral); margin-bottom: 16px; }
+        .card__controls {
+            display: flex; align-items: center; justify-content: space-between; 
+            background: var(--bg-main); padding: 8px; border-radius: 8px;
+        }
+        .qty-btn {
+            width: 36px; height: 36px; border-radius: 6px; border: none; background: white;
+            color: var(--text-dark); font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+        }
+        .qty-btn:hover:not(:disabled) { background: var(--accent-coral); color: white; }
+        .qty-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #E2E8F0; color: #718096; }
+        .qty-value { font-weight: 700; font-size: 1.1rem; min-width: 30px; text-align: center; }
+
+        /* CALCULATOR & ORDER FORM */
+        .order-section { background: white; border-top: 1px solid var(--border-light); }
+        .order__wrapper {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+        }
+        .order__summary {
+            background: var(--bg-main); padding: 32px; border-radius: var(--radius);
+            border: 2px solid var(--accent-gold); position: sticky; top: 100px;
+        }
+        .summary__row { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 12px; font-size: 0.95rem; padding-bottom: 12px; border-bottom: 1px dashed var(--border-light);
+        }
+        .summary__row:last-of-type { border-bottom: none; }
+        .summary__total {
+            display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px;
+            border-top: 2px solid var(--border-light); font-size: 1.5rem; font-weight: 700; color: var(--text-dark);
+        }
+        .summary__total span:last-child { color: var(--accent-coral); }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+        .form-control {
+            width: 100%; padding: 14px 16px; border: 1px solid var(--border-light); border-radius: 8px;
+            font-family: 'Montserrat', sans-serif; font-size: 1rem; transition: border-color 0.3s;
+        }
+        .form-control:focus { outline: none; border-color: var(--accent-coral); box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1); }
+        textarea.form-control { resize: vertical; min-height: 100px; }
+
+        .empty-cart-msg { text-align: center; padding: 30px 20px; color: var(--text-muted); font-style: italic; background: white; border-radius: 8px; }
+        .send-photo-btn { width: 100%; margin-top: 16px; }
+
+        /* FOOTER */
+        .footer { background: var(--text-dark); color: white; padding: 40px 0; text-align: center; }
+        .footer p { color: rgba(255,255,255,0.7); margin-bottom: 8px; }
+        .footer a { color: var(--accent-gold); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .order__wrapper { grid-template-columns: 1fr; }
+            .order__summary { position: static; margin-top: 32px; }
+            .hero { padding-top: 130px; }
+            .header__inner { flex-direction: column; align-items: flex-start; }
+            .header__contacts { width: 100%; justify-content: space-between; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header__inner">
+            <div class="logo"><i class="fa-solid fa-camera-retro"></i> Фото-Сувенир</div>
+            <div class="header__contacts">
+                <a href="tel:+79869728789" class="header__phone"><i class="fa-solid fa-phone"></i> +7 (986) 972-87-89</a>
+                <a href="https://wa.me/79869728789?text=Здравствуйте!%20Хочу%20узнать%20подробнее%20об%20услугах%20фотосалона." target="_blank" class="btn btn-wa" style="padding: 10px 16px; font-size: 0.9rem;">
+                    <i class="fa-brands fa-whatsapp"></i> Написать
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO-БЛОК -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero__badge">📍 с. Кушнаренково, ул. 70 лет Октября, 2а</div>
+            <h1>Фото на документы за 5 минут<br>и <span style="color: var(--accent-coral);">подарки с вашими фото</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.1rem;">
+                Профессиональная печать, авторские сувениры и фотокниги. Сохраните яркие моменты в кружках, календарях и на холстах!
+            </p>
+            <div class="hero__buttons">
+                <a href="#catalog" class="btn btn-primary">Выбрать сувениры</a>
+                <a href="#order" class="btn btn-outline">Рассчитать стоимость</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОЧЕМУ ВЫБИРАЮТ НАС -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <h2>Почему <span>выбирают нас</span></h2>
+            <div class="features__grid">
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3>Срочное фото за 5 минут</h3>
+                    <p>Делаем фото на паспорт, права и визы прямо при вас. Ретушь и печать без очереди.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                    </div>
+                    <h3>Бесплатный макет</h3>
+                    <p>Перед печатью кружки, календаря или футболки мы покажем вам макет. Правки вносим бесплатно.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                    </div>
+                    <h3>Оплата при получении</h3>
+                    <p>Никаких предоплат за сувениры. Вы платите только после того, как заберете готовый заказ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section class="section" id="catalog" style="background: white;">
+        <div class="container">
+            <h2>Наши <span>услуги и сувениры</span></h2>
+            
+            <div class="catalog__filters">
+                <button class="filter-btn active" data-category="all">Все</button>
+                <button class="filter-btn" data-category="photo">Фотоуслуги</button>
+                <button class="filter-btn" data-category="gifts">Подарки к 2027 году</button>
+                <button class="filter-btn" data-category="polygraphy">Полиграфия</button>
+            </div>
+
+            <div class="catalog__grid" id="catalogGrid">
+                <!-- Карточки будут сгенерированы JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР И ЗАКАЗ -->
+    <section class="section order-section" id="order">
+        <div class="container">
+            <h2>Оформление <span>заказа</span></h2>
+            <div class="order__wrapper">
+                <!-- Левая колонка: Форма -->
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="clientName">Ваше имя</label>
+                        <input type="text" id="clientName" class="form-control" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPhone">Номер телефона</label>
+                        <input type="tel" id="clientPhone" class="form-control" placeholder="+7 (999) 000-00-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientComment">Комментарий к заказу</label>
+                        <textarea id="clientComment" class="form-control" placeholder="Например: нужно 2 фото на паспорт и 1 кружка. Исходники пришлю в WhatsApp."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fa-brands fa-whatsapp"></i> Отправить заказ в WhatsApp
+                    </button>
+                    
+                    <a href="https://wa.me/79869728789?text=Здравствуйте!%20Хочу%20отправить%20фото%20для%20заказа." target="_blank" class="btn btn-wa send-photo-btn">
+                        <i class="fa-solid fa-paper-plane"></i> Отправить фото для печати прямо в WhatsApp
+                    </a>
+                    <p style="font-size: 0.8rem; margin-top: 12px; text-align: center; color: var(--text-muted);">
+                        После отправки формы вы перейдете в чат с уже заполненным текстом заказа.
+                    </p>
+                </form>
+
+                <!-- Правая колонка: Итог -->
+                <div class="order__summary">
+                    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-basket-shopping" style="color: var(--accent-gold);"></i> Ваш заказ
+                    </h3>
+                    <div id="orderItemsList">
+                        <div class="empty-cart-msg">Вы пока не выбрали ни одной услуги или сувенира.<br>Вернитесь к каталогу выше ☝️</div>
+                    </div>
+                    <div class="summary__total">
+                        <span>Итого:</span>
+                        <span id="totalPrice">0 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size: 1.1rem; font-weight: 600; color: white; margin-bottom: 12px;">
+                <i class="fa-solid fa-location-dot" style="color: var(--accent-coral);"></i> с. Кушнаренково, ул. 70 лет Октября, 2а
+            </p>
+            <p>Ежедневно с 9:00 до 19:00</p>
+            <p style="margin-top: 16px;">
+                <a href="tel:+79869728789">+7 (986) 972-87-89</a>
+            </p>
+            <p style="margin-top: 24px; font-size: 0.85rem;">© 2024-2027 Фотосалон «Фото-Сувенир». Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ==========================================================================
+            // 1. БЕЗОПАСНОЕ ХРАНИЛИЩЕ (для Android / Acode / Incognito)
+            // ==========================================================================
+            const safeStorage = {
+                get: (key) => {
+                    try { return localStorage.getItem(key); } 
+                    catch (e) { return null; }
+                },
+                set: (key, value) => {
+                    try { localStorage.setItem(key, value); } 
+                    catch (e) { console.warn('LocalStorage недоступен'); }
+                }
+            };
+
+            // ==========================================================================
+            // 2. ДАННЫЕ КАТАЛОГА (10 позиций с реальными ценами и SVG)
+            // ==========================================================================
+            const products = [
+                { 
+                    id: 'doc_photo', name: 'Срочное фото на документы', price: 250, category: 'photo', 
+                    desc: 'Паспорт, права, 3х4. Готовность за 5 минут с ретушью.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>' 
+                },
+                { 
+                    id: 'print_10x15', name: 'Печать фотографий 10х15', price: 200, category: 'polygraphy', 
+                    desc: 'Набор 10 шт. Глянцевая или матовая фотобумага.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>' 
+                },
+                { 
+                    id: 'magnet', name: 'Фото-магнит на холодильник', price: 60, category: 'gifts', 
+                    desc: 'Яркий цветной магнит с вашим лучшим фото.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 9h-2V7h-2v5H6v2h2v5h2v-5h2v-2z"/></svg>' 
+                },
+                { 
+                    id: 'calendar', name: 'Перекидной календарь на 2027 год', price: 200, category: 'gifts', 
+                    desc: 'С вашим фото на каждый месяц. Отличный подарок.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>' 
+                },
+                { 
+                    id: 'mug', name: 'Керамическая кружка с фото', price: 450, category: 'gifts', 
+                    desc: 'С вашим фото и любой надписью. Стойкий принт.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>' 
+                },
+                { 
+                    id: 'tshirt', name: 'Футболка с индивидуальным принтом', price: 750, category: 'gifts', 
+                    desc: '100% хлопок, размеры S-XXL. Нанесение по вашему фото.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M21.41 4.59L19.41 2.59c-.39-.39-1.02-.39-1.41 0L14 6.59 12 4.59l-2 2-4-4c-.39-.39-1.02-.39-1.41 0L2.59 4.59c-.39.39-.39 1.02 0 1.41l4 4L2 14.59V21h20v-6.41l-4.59-4.59 4-4c.39-.39.39-1.02 0-1.41z"/></svg>' 
+                },
+                { 
+                    id: 'pillow', name: 'Подушка с вашим фото', price: 800, category: 'gifts', 
+                    desc: 'Мягкая квадратная подушка 40x40 см. Идеальный новогодний подарок.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12z"/></svg>' 
+                },
+                { 
+                    id: 'clock', name: 'Настенные часы с вашим фото', price: 790, category: 'gifts', 
+                    desc: 'Диаметр 20 см. Бесшумный механизм, яркая печать.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>' 
+                },
+                { 
+                    id: 'keychain', name: 'Брелок в виде госномера авто', price: 300, category: 'gifts', 
+                    desc: 'Двусторонняя печать. Укажите любой номер при заказе.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>' 
+                },
+                { 
+                    id: 'popart', name: 'Поп-арт или Дрим-арт портрет', price: 500, category: 'gifts', 
+                    desc: 'Стилизация вашего фото под картину. Печать на холсте или бумаге.', 
+                    icon: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>' 
+                }
+            ];
+
+            // Состояние корзины: { 'doc_photo': 2, 'mug': 1 }
+            let cart = JSON.parse(safeStorage.get('photoCart')) || {};
+            let currentFilter = 'all';
+
+            // ==========================================================================
+            // 3. ОТРИСОВКА КАТАЛОГА
+            // ==========================================================================
+            const catalogGrid = document.getElementById('catalogGrid');
+            
+            function renderCatalog() {
+                const filteredProducts = currentFilter === 'all' 
+                    ? products 
+                    : products.filter(p => p.category === currentFilter);
+
+                catalogGrid.innerHTML = filteredProducts.map(product => {
+                    const qty = cart[product.id] || 0;
+                    return `
+                        <div class="card">
+                            <div class="card__icon">${product.icon}</div>
+                            <div class="card__title">${product.name}</div>
+                            <div class="card__desc">${product.desc}</div>
+                            <div class="card__price">${product.price} ₽</div>
+                            <div class="card__controls">
+                                <button class="qty-btn" onclick="updateQty('${product.id}', -1)" ${qty === 0 ? 'disabled' : ''} aria-label="Уменьшить">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="qty-value" id="qty-${product.id}">${qty}</span>
+                                <button class="qty-btn" onclick="updateQty('${product.id}', 1)" aria-label="Увеличить">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Обработчики фильтров
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.category;
+                    renderCatalog();
+                });
+            });
+
+            // ==========================================================================
+            // 4. ЛОГИКА КАЛЬКУЛЯТОРА И КОРЗИНЫ
+            // ==========================================================================
+            window.updateQty = (id, change) => {
+                if (!cart[id]) cart[id] = 0;
+                cart[id] += change;
+                if (cart[id] <= 0) delete cart[id];
+                
+                safeStorage.set('photoCart', JSON.stringify(cart));
+                renderCatalog(); // Перерисовываем, чтобы обновить состояние кнопок (disabled)
+                renderOrderSummary(); // Обновляем итоговую панель
+            };
+
+            function renderOrderSummary() {
+                const listContainer = document.getElementById('orderItemsList');
+                const totalEl = document.getElementById('totalPrice');
+                
+                const cartItemIds = Object.keys(cart);
+                let total = 0;
+                let html = '';
+
+                if (cartItemIds.length === 0) {
+                    listContainer.innerHTML = '<div class="empty-cart-msg">Вы пока не выбрали ни одной услуги или сувенира.<br>Вернитесь к каталогу выше ☝️</div>';
+                } else {
+                    cartItemIds.forEach(id => {
+                        const product = products.find(p => p.id === id);
+                        const qty = cart[id];
+                        const sum = product.price * qty;
+                        total += sum;
+                        
+                        html += `
+                            <div class="summary__row">
+                                <span>${product.name} <small style="color:var(--text-muted)">x${qty}</small></span>
+                                <span style="font-weight:600; color: var(--accent-coral);">${sum} ₽</span>
+                            </div>
+                        `;
+                    });
+                    listContainer.innerHTML = html;
+                }
+                
+                totalEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
+            }
+
+            // ==========================================================================
+            // 5. ОТПРАВКА В WHATSAPP
+            // ==========================================================================
+            const PHONE_NUMBER = '79869728789';
+
+            document.getElementById('orderForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (Object.keys(cart).length === 0) {
+                    alert('Пожалуйста, выберите хотя бы одну услугу или сувенир в каталоге.');
+                    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+
+                const name = document.getElementById('clientName').value.trim();
+                const phone = document.getElementById('clientPhone').value.trim();
+                const comment = document.getElementById('clientComment').value.trim();
+                
+                let message = `Здравствуйте! Хочу сделать заказ в фотосалоне:%0A%0A`;
+                let total = 0;
+
+                Object.keys(cart).forEach(id => {
+                    const product = products.find(p => p.id === id);
+                    const qty = cart[id];
+                    const sum = product.price * qty;
+                    total += sum;
+                    message += `🔹 ${product.name} (x${qty}) — ${sum} ₽%0A`;
+                });
+
+                message += `%0A💰 *Итого: ${total.toLocaleString('ru-RU')} ₽*%0A`;
+                message += `👤 Имя: ${name}%0A`;
+                message += `📱 Телефон: ${phone}%0A`;
+                if (comment) message += `💬 Комментарий: ${comment}%0A`;
+                message += `%0AЖду подтверждения заказа!`;
+
+                // Используем encodeURIComponent для надежного кодирования русского текста и переносов строк
+                const waUrl = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank');
+            });
+
+            // ==========================================================================
+            // 6. ИНИЦИАЛИЗАЦИЯ
+            // ==========================================================================
+            renderCatalog();
+            renderOrderSummary();
+        });
+    </script>
+</body>
+</html>
